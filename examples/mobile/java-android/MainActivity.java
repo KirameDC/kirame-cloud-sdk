@@ -17,7 +17,7 @@ public final class MainActivity {
         }
     }
     public static String syncProducts(String sessionId, String csrfToken, int storeId) throws Exception {
-        if (sessionId == null || sessionId.isBlank() || csrfToken == null || csrfToken.isBlank() || storeId <= 0)
+        if (sessionId == null || sessionId.trim().isEmpty() || csrfToken == null || csrfToken.trim().isEmpty() || storeId <= 0)
             throw new IllegalArgumentException("Valid session, CSRF token, and positive store ID are required");
         HttpURLConnection contractConnection = (HttpURLConnection) new URL(ENDPOINT + "?open=1").openConnection();
         contractConnection.setConnectTimeout(10000); contractConnection.setReadTimeout(15000);
@@ -29,7 +29,7 @@ public final class MainActivity {
         JSONObject contract = new JSONObject(contractText);
         if (!contract.getBoolean("inbound_online")) throw new IllegalStateException("Kirame inbound import is offline");
         String version = contract.optString("version");
-        if (version.isBlank()) throw new IllegalStateException("Contract did not include an API version");
+        if (version.trim().isEmpty()) throw new IllegalStateException("Contract did not include an API version");
 
         JSONObject product = new JSONObject().put("external_id", "SKU-1001").put("name", "Wireless Mechanical Keyboard")
             .put("category", "Electronics").put("barcode", "4780001234567").put("sale_price", 450000)
