@@ -9,8 +9,12 @@ private const val endpoint = "https://cloud.kirame.uz/api/external_import.php"
 fun syncProducts(sessionId: String, csrfToken: String, storeId: Int): String {
     val contractConnection = URL("$endpoint?open=1").openConnection() as HttpURLConnection
     contractConnection.requestMethod = "GET"
-    val contractText = contractConnection.inputStream.bufferedReader().use { it.readText() }
-    if (contractConnection.responseCode !in 200..299) error("Contract request failed: ${contractConnection.responseCode}")
+    contractConnection.connectTimeout = 10000
+    contractConnection.readTimeout = 15000
+    val contractStatus = contractConnection.responseCode
+    val contractStream = if (contractStatus in 200..299) contractConnection.inputStream else contractConnection.errorStream
+    val contractText = contractStream.bufferedReader().use { it.readText() }
+    if (contractStatus !in 200..299) error("Contract request failed ($contractStatus): $contractText")
     val contract = JSONObject(contractText)
     check(contract.getBoolean("inbound_online")) { "Kirame inbound import is offline" }
     val product = JSONObject().apply {
@@ -24,13 +28,14 @@ fun syncProducts(sessionId: String, csrfToken: String, storeId: Int): String {
         put("marketplace_key", "custom_api"); put("products", org.json.JSONArray().put(product))
     }
     val connection = URL(endpoint).openConnection() as HttpURLConnection
-    connection.requestMethod = "POST"; connection.doOutput = true
+    connection.connectTimeout = 10000; connection.readTimeout = 15000; connection.requestMethod = "POST"; connection.doOutput = true
     connection.setRequestProperty("Content-Type", "application/json")
     connection.setRequestProperty("X-CSRF-Token", csrfToken)
     connection.setRequestProperty("Cookie", "PHPSESSID=$sessionId")
     connection.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
-    val stream = if (connection.responseCode in 200..299) connection.inputStream else connection.errorStream
+    val status = connection.responseCode
+    val stream = if (status in 200..299) connection.inputStream else connection.errorStream
     val body = stream.bufferedReader().use { it.readText() }
-    if (connection.responseCode !in 200..299) error("Sync failed (${connection.responseCode}): $body")
+    if (status !in 200..299) error("Sync failed ($status): $body")
     return body
 }

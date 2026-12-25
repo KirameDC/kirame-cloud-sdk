@@ -7,8 +7,10 @@ struct Contract: Decodable {
 
 func syncProducts(sessionId: String, csrfToken: String, storeId: Int) async throws -> Data {
     let endpoint = URL(string: "https://cloud.kirame.uz/api/external_import.php")!
-    let (contractData, contractResponse) = try await URLSession.shared.data(from: URL(string: endpoint.absoluteString + "?open=1")!)
-    guard (contractResponse as? HTTPURLResponse)?.statusCode ?? 0 < 300 else { throw URLError(.badServerResponse) }
+    let contractURL = URL(string: endpoint.absoluteString + "?open=1")!
+    let (contractData, contractResponse) = try await URLSession.shared.data(from: contractURL)
+    guard let contractHTTP = contractResponse as? HTTPURLResponse,
+          (200..<300).contains(contractHTTP.statusCode) else { throw URLError(.badServerResponse) }
     let contract = try JSONDecoder().decode(Contract.self, from: contractData)
     guard contract.inbound_online else { throw NSError(domain: "KirameAPI", code: 1, userInfo: [NSLocalizedDescriptionKey: "Inbound import is offline"]) }
 

@@ -12,8 +12,9 @@ void syncProducts(NSString *sessionId, NSString *csrfToken, NSInteger storeId,
         if (contractStatus < 200 || contractStatus >= 300) {
             completion(nil, [NSError errorWithDomain:@"KirameAPI" code:contractStatus userInfo:nil]); return;
         }
-        NSDictionary *contract = [NSJSONSerialization JSONObjectWithData:contractData options:0 error:&error];
-        if (error) { completion(nil, error); return; }
+        NSError *jsonError = nil;
+        NSDictionary *contract = [NSJSONSerialization JSONObjectWithData:contractData options:0 error:&jsonError];
+        if (jsonError) { completion(nil, jsonError); return; }
         if (![contract[@"inbound_online"] boolValue]) {
             completion(nil, [NSError errorWithDomain:@"KirameAPI" code:1 userInfo:@{NSLocalizedDescriptionKey:@"Inbound import is offline"}]); return;
         }
@@ -22,8 +23,8 @@ void syncProducts(NSString *sessionId, NSString *csrfToken, NSInteger storeId,
             @"currency":@"UZS", @"quantity":@18, @"unit":@"dona", @"image":@"https://cdn.example.com/keyboard.jpg"};
         NSDictionary *payload = @{@"action":@"sync", @"api_version":contract[@"version"], @"store_id":@(storeId),
             @"marketplace_key":@"custom_api", @"products":@[product]};
-        NSData *body = [NSJSONSerialization dataWithJSONObject:payload options:0 error:&error];
-        if (error) { completion(nil, error); return; }
+        NSData *body = [NSJSONSerialization dataWithJSONObject:payload options:0 error:&jsonError];
+        if (jsonError) { completion(nil, jsonError); return; }
         NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:endpoint]];
         request.HTTPMethod = @"POST"; request.HTTPBody = body;
         [request setValue:@"application/json" forHTTPHeaderField:@"Content-Type"];
