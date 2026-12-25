@@ -1,4 +1,4 @@
-// C++17+ with libcurl 8+. KIRAME_API_VERSION is read from the public contract.
+// C++17+ with libcurl 8+. Set KIRAME_API_VERSION to the version from the public contract.
 #include <curl/curl.h>
 #include <cstdlib>
 #include <iostream>
