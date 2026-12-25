@@ -1,3 +1,4 @@
+// Go 1.22+; standard library only.
 package main
 
 import (
@@ -33,7 +34,8 @@ func main() {
 	var c contract
 	if err := json.NewDecoder(contractResp.Body).Decode(&c); err != nil { panic(err) }
 	if !c.Online { panic("Kirame inbound import is offline") }
-	storeId, err := strconv.Atoi(env("KIRAME_STORE_ID")); if err != nil { panic("KIRAME_STORE_ID must be an integer") }
+	if c.Version == "" { panic("contract did not include an API version") }
+	storeId, err := strconv.Atoi(env("KIRAME_STORE_ID")); if err != nil || storeId <= 0 { panic("KIRAME_STORE_ID must be a positive integer") }
 	payload := map[string]any{
 		"action": "sync", "api_version": c.Version, "store_id": storeId,
 		"marketplace_key": "custom_api", "products": []map[string]any{{

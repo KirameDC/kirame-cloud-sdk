@@ -1,3 +1,4 @@
+# Python 3.11+; standard library only. Keep credentials in a trusted environment.
 import json
 import os
 from urllib.request import Request, urlopen
@@ -6,6 +7,8 @@ ENDPOINT = "https://cloud.kirame.uz/api/external_import.php"
 SESSION_ID = os.environ["KIRAME_SESSION_ID"]
 CSRF_TOKEN = os.environ["KIRAME_CSRF_TOKEN"]
 STORE_ID = int(os.environ["KIRAME_STORE_ID"])
+if STORE_ID <= 0:
+    raise ValueError("KIRAME_STORE_ID must be a positive integer")
 
 
 def request_json(url, payload=None):
@@ -20,8 +23,10 @@ def request_json(url, payload=None):
 
 
 contract = request_json(f"{ENDPOINT}?open=1")
-if not contract["inbound_online"]:
+if not contract.get("inbound_online"):
     raise RuntimeError("Kirame inbound import is offline")
+if not contract.get("version"):
+    raise RuntimeError("Contract response did not include an API version")
 
 payload = {
     "action": "sync",
