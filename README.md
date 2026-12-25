@@ -3,7 +3,20 @@
 [![SDK examples version](https://img.shields.io/badge/SDK%20examples-1.0.0-blue)](#versioning)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Backend examples: 10](https://img.shields.io/badge/backend%20examples-10-orange.svg)](#backend-examples)
+[![Author: @KBRDevUz](https://img.shields.io/badge/Author-%40KBRDevUz-181717?logo=github&logoColor=white)](https://github.com/KBRDevUz)
 
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES2022%2B-F7DF1E?logo=javascript&logoColor=000)](#backend-examples)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7%2B-3178C6?logo=typescript&logoColor=white)](#backend-examples)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](#backend-examples)
+[![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)](#backend-examples)
+[![Ruby](https://img.shields.io/badge/Ruby-3.3%2B-CC342D?logo=ruby&logoColor=white)](#backend-examples)
+[![CSharp](https://img.shields.io/badge/C%23-.NET%208-512BD4?logo=csharp&logoColor=white)](#backend-examples)
+[![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?logo=openjdk&logoColor=white)](#backend-examples)
+[![C++](https://img.shields.io/badge/C%2B%2B-17%2B-00599C?logo=cplusplus&logoColor=white)](#backend-examples)
+[![Go](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)](#backend-examples)
+[![Rust](https://img.shields.io/badge/Rust-1.78%2B-000000?logo=rust&logoColor=white)](#backend-examples)
+
+**Author:** [@KBRDevUz](https://github.com/KBRDevUz)  
 **SDK examples version:** `1.0.0` (see [`VERSION`](VERSION))  
 **License:** Apache-2.0  
 **Integration type:** backend-to-backend product import
