@@ -1,5 +1,9 @@
 # Kirame Cloud SDK examples
 
+[![SDK examples version](https://img.shields.io/badge/SDK%20examples-1.0.0-blue)](#versioning)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Examples: 15](https://img.shields.io/badge/examples-15-orange.svg)](#supported-example-targets)
+
 **SDK examples version:** `1.0.0` (see [`VERSION`](VERSION))  
 **License:** Apache-2.0  
 **API:** Kirame Cloud External Import, version discovered at runtime
