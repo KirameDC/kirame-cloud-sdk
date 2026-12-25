@@ -32,7 +32,7 @@ The samples demonstrate inbound product import only; they do not call marketplac
 
 ## Running examples
 
-Server-side and desktop examples read credentials from `KIRAME_SESSION_ID`, `KIRAME_CSRF_TOKEN`, and `KIRAME_STORE_ID`. Set them only in a trusted local environment; do not paste live credentials into source code or logs. C++ additionally requires libcurl. Rust requires the `curl` executable and `KIRAME_API_VERSION` set to the current `version` from the public contract. Android examples need the `INTERNET` permission and must run off the UI thread. The TypeScript sample uses the Node 18+ built-in `fetch`.
+Most server-side and desktop examples read credentials from `KIRAME_SESSION_ID`, `KIRAME_CSRF_TOKEN`, and `KIRAME_STORE_ID`; the TypeScript function accepts them as arguments. Set credentials only in a trusted local environment; do not paste live values into source code or logs. C++ additionally requires libcurl. Rust requires the `curl` executable and `KIRAME_API_VERSION` set to the current `version` from the public contract. Android examples need the `INTERNET` permission and must run off the UI thread. The TypeScript sample uses the Node 18+ built-in `fetch`.
 
 ## License
 

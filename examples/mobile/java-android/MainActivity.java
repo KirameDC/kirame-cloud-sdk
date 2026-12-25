@@ -7,7 +7,7 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-public final class KirameSync {
+public final class MainActivity {
     private static final String ENDPOINT = "https://cloud.kirame.uz/api/external_import.php";
     private static String readAll(InputStream input) throws Exception {
         try (InputStream stream = input; ByteArrayOutputStream output = new ByteArrayOutputStream()) {

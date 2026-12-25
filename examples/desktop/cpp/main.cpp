@@ -18,7 +18,7 @@ static std::string env(const char* key) {
 int main() {
     const auto session = env("KIRAME_SESSION_ID"), csrf = env("KIRAME_CSRF_TOKEN");
     const auto version = env("KIRAME_API_VERSION");
-    const auto storeId = env("KIRAME_STORE_ID");
+    const auto storeId = std::to_string(std::stoll(env("KIRAME_STORE_ID")));
     std::string body = R"({"action":"sync","api_version":"VERSION","store_id":STORE,"marketplace_key":"custom_api","products":[{"external_id":"SKU-1001","name":"Wireless Mechanical Keyboard","category":"Electronics","barcode":"4780001234567","sale_price":450000,"currency":"UZS","quantity":18,"unit":"dona","image":"https://cdn.example.com/keyboard.jpg"}]})";
     body.replace(body.find("VERSION"), 7, version);
     body.replace(body.find("STORE"), 5, storeId);
